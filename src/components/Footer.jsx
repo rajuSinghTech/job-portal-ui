@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Phone, Mail } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -10,7 +11,7 @@ const Footer = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-x-12 gap-y-6">
           <div className="col-span-1 md:col-span-2">
             <div className="relative mb-6">
               <div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-purple-600 blur-lg opacity-20 rounded-lg"></div>
@@ -131,6 +132,32 @@ const Footer = () => {
                   <span className="w-2 h-2 bg-purple-400 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Browse Candidates
                 </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-start-3 md:col-span-2">
+            <h4 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-primary-400 bg-clip-text text-transparent mb-6">
+              For Job Seekers and Employers
+            </h4>
+            <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-10 gap-y-3">
+              <li>
+                <a
+                  href="tel:+919560309951"
+                  className="group flex items-center text-gray-300 hover:text-white transition-all duration-300"
+                >
+                  <Phone className="w-4 h-4 text-white mr-3 flex-shrink-0" />
+                  +91-9560309951
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:rajusingh48658@gmail.com"
+                  className="group flex items-center text-gray-300 hover:text-white transition-all duration-300 break-all"
+                >
+                  <Mail className="w-4 h-4 text-white mr-3 flex-shrink-0" />
+                  rajusingh48658@gmail.com
+                </a>
               </li>
             </ul>
           </div>
