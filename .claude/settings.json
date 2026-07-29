@@ -1,5 +1,9 @@
 {
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"F:/VS Code/Section 3/job-portal-ui/.claude/statusline.sh\""
   }
 }
