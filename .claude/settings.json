@@ -9,7 +9,22 @@
         "hooks": [
           {
             "type": "command",
-            "command": "powershell -NoProfile -Command \"Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.MessageBox]::Show('Claude Code needs your attention','Claude Code')\""
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/notify.ps1\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/guard-notify.ps1\""
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/guard-length.ps1\""
           }
         ]
       }
