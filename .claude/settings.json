@@ -2,8 +2,17 @@
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true
   },
-  "statusLine": {
-    "type": "command",
-    "command": "bash \"F:/VS Code/Section 3/job-portal-ui/.claude/statusline.sh\""
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'"
+          }
+        ]
+      }
+    ]
   }
 }
