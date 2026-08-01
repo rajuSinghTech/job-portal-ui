@@ -7,24 +7,25 @@ import { JobsDataProvider } from "./contexts/JobsDataContext";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Home from "./pages/Home";
-import Jobs from "./pages/Jobs";
-import JobDetail from "./pages/JobDetail";
-import Companies from "./pages/Companies";
-import CompanyDetail from "./pages/CompanyDetail";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import AppliedJobs from "./pages/AppliedJobs";
-import SavedJobs from "./pages/SavedJobs";
-import PostJob from "./pages/PostJob";
-import MyJobs from "./pages/MyJobs";
-import JobApplicants from "./pages/JobApplicants";
-import Profile from "./pages/Profile";
-import Contact from "./pages/Contact";
-import Dashboard from "./pages/admin/Dashboard";
-import CompanyManagement from "./pages/admin/CompanyManagement";
-import EmployerManagement from "./pages/admin/EmployerManagement";
-import ContactMessages from "./pages/admin/ContactMessages";
+
+// Lazily loads a route's component via route.lazy (React Router v7's
+// recommended code-splitting API), replacing the older React.lazy + Suspense pattern.
+const lazyRoute = (importer) => async () => {
+  const { default: Component } = await importer();
+  return { Component };
+};
+
+// Same as lazyRoute, but wraps the resolved component in ProtectedRoute.
+const lazyProtectedRoute = (importer, allowedRoles) => async () => {
+  const { default: Component } = await importer();
+  return {
+    Component: () => (
+      <ProtectedRoute allowedRoles={allowedRoles}>
+        <Component />
+      </ProtectedRoute>
+    ),
+  };
+};
 
 function App() {
   return (
@@ -37,104 +38,64 @@ function App() {
                 <ScrollToTop />
                 <Routes>
                 <Route path="/" element={<Layout />}>
-                  <Route index element={<Home />} />
-                  <Route path="jobs" element={<Jobs />} />
-                  <Route path="jobs/:id" element={<JobDetail />} />
-                  <Route path="companies" element={<Companies />} />
-                  <Route path="companies/:id" element={<CompanyDetail />} />
+                  <Route index lazy={lazyRoute(() => import("./pages/Home"))} />
+                  <Route path="jobs" lazy={lazyRoute(() => import("./pages/Jobs"))} />
+                  <Route path="jobs/:id" lazy={lazyRoute(() => import("./pages/JobDetail"))} />
+                  <Route path="companies" lazy={lazyRoute(() => import("./pages/Companies"))} />
+                  <Route path="companies/:id" lazy={lazyRoute(() => import("./pages/CompanyDetail"))} />
 
                   {/* Job Seeker Routes */}
                   <Route
                     path="profile"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_JOB_SEEKER']}>
-                        <Profile />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/Profile"), ['ROLE_JOB_SEEKER'])}
                   />
                   <Route
                     path="applied-jobs"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_JOB_SEEKER']}>
-                        <AppliedJobs />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/AppliedJobs"), ['ROLE_JOB_SEEKER'])}
                   />
                   <Route
                     path="saved-jobs"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_JOB_SEEKER']}>
-                        <SavedJobs />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/SavedJobs"), ['ROLE_JOB_SEEKER'])}
                   />
 
                   {/* Employer Routes */}
                   <Route
                     path="post-job"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_EMPLOYER']}>
-                        <PostJob />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/PostJob"), ['ROLE_EMPLOYER'])}
                   />
                   <Route
                     path="employer/jobs"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_EMPLOYER']}>
-                        <MyJobs />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/MyJobs"), ['ROLE_EMPLOYER'])}
                   />
                   <Route
                     path="job-applicants/:jobId"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_EMPLOYER']}>
-                        <JobApplicants />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/JobApplicants"), ['ROLE_EMPLOYER'])}
                   />
 
                   {/* Admin Routes */}
                   <Route
                     path="admin"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                        <Dashboard />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/admin/Dashboard"), ['ROLE_ADMIN'])}
                   />
                   <Route
                     path="admin/companies"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                        <CompanyManagement />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/admin/CompanyManagement"), ['ROLE_ADMIN'])}
                   />
                   <Route
                     path="admin/employers"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                        <EmployerManagement />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/admin/EmployerManagement"), ['ROLE_ADMIN'])}
                   />
                   <Route
                     path="admin/contact-messages"
-                    element={
-                      <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
-                        <ContactMessages />
-                      </ProtectedRoute>
-                    }
+                    lazy={lazyProtectedRoute(() => import("./pages/admin/ContactMessages"), ['ROLE_ADMIN'])}
                   />
 
                   {/* Auth Routes */}
-                  <Route path="login" element={<Login />} />
-                  <Route path="register" element={<Register />} />
+                  <Route path="login" lazy={lazyRoute(() => import("./pages/Login"))} />
+                  <Route path="register" lazy={lazyRoute(() => import("./pages/Register"))} />
 
                   {/* Contact Route */}
-                  <Route path="contact" element={<Contact />} />
+                  <Route path="contact" lazy={lazyRoute(() => import("./pages/Contact"))} />
                 </Route>
               </Routes>
             </Router>
