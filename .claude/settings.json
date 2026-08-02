@@ -1,5 +1,33 @@
 {
   "enabledPlugins": {
     "commit-commands@claude-plugins-official": true
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/notify.ps1\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/guard-notify.ps1\""
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"F:/VS Code/Section 3/job-portal-ui/.claude/guard/guard-length.ps1\""
+          }
+        ]
+      }
+    ]
   }
 }
